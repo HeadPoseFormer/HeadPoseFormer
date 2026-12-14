@@ -1,5 +1,12 @@
 # HeadPoseFormer
 
+[![CI](https://github.com/chaitanyapeshin/HeadPoseFormer/actions/workflows/ci.yml/badge.svg)](https://github.com/chaitanyapeshin/HeadPoseFormer/actions/workflows/ci.yml)
+[![9th ABC Challenge](https://img.shields.io/badge/9th_ABC_Challenge-2nd_overall_%C2%B7_joint_1st_for_innovation-d64541)](#results)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![ONNX](https://img.shields.io/badge/ONNX-opset_17-005CED?logo=onnx&logoColor=white)](model/model_fp32.onnx)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Weights: CC BY-NC-SA 4.0](https://img.shields.io/badge/weights-CC_BY--NC--SA_4.0-lightgrey)](model/LICENSE.md)
+
 **A Compact Motion-Token Transformer for Low-Latency Head-Pose Prediction on XR Edge Devices**
 
 Chaitanya Peshin\*, Upendra Yanamandra Seetharaman\*, Aakash Namboodiri, Devansh Jain
@@ -22,7 +29,9 @@ seen, using a model small enough for an XR edge device.
   per window on a Qualcomm NPU, ranking **second overall** and **joint first for innovation** in the
   9th ABC Challenge.
 
-![HeadPoseFormer architecture](docs/images/architecture.png)
+![HeadPoseFormer architecture, stage by stage](docs/images/architecture.gif)
+
+<sub>Still version: [`docs/images/architecture.png`](docs/images/architecture.png) (vector: [`results/figures/fig_architecture.pdf`](results/figures/fig_architecture.pdf)).</sub>
 
 **How it works.** The model reads the newest 100 of the 400 provided orientations (1 s at 100 Hz) and turns
 them into ten heading-invariant features per step: head-frame angular velocity, tilt relative to gravity,
@@ -80,6 +89,35 @@ prediction = predict(model, context)            # context: float32 [400, 4] (w, 
 The model is stateless (nothing is carried between calls) and runs offline. See the
 [model card](model/MODEL_CARD.md) for details and limitations.
 
+### See it forecast (no dataset needed)
+
+```bash
+pip install -r model/requirements.txt matplotlib
+python demo/predict_demo.py                     # prints the errors and redraws the animation below
+```
+
+![HeadPoseFormer forecasting 200 ms ahead on synthetic head motion](docs/images/prediction_demo.gif)
+
+The demo feeds the released ONNX model a stream of **synthetic** head motion (minimum-jerk head turns
+between random targets, pauses, sway, drift and sensor noise) and forecasts 200 ms ahead at every 10 ms step.
+On the default 60 s stream HeadPoseFormer's mean error at 200 ms is 4.6° against 5.8° for constant velocity.
+These numbers are only a sanity check: the synthetic motion is not BOXRR-23 and is not used in the paper,
+whose results are in the table above.
+
+### Tested properties
+
+`pytest tests` (run by CI on every push, CPU only, no data) checks that the released model:
+
+* returns 20 unit quaternions for a `[400, 4]` context, is deterministic and keeps no state between calls;
+* uses only the newest 100 samples of the context;
+* is **heading-equivariant**: turning the whole context about the vertical axis turns the forecast by the
+  same rotation (to within 0.01°), because every input feature is independent of where the user faces;
+* matches the PyTorch checkpoint in [`model/weights/`](model/weights) to within 0.001°;
+* beats constant velocity on synthetic head motion.
+
+CI also rebuilds all 17 trained architectures and checks their parameter and MAC counts against Table 1
+([`scripts/verify_architectures.py`](scripts/verify_architectures.py)).
+
 ## Repository layout
 
 ```
@@ -87,6 +125,8 @@ model/                     the trained HeadPoseFormer
   model_fp32.onnx            ONNX graph used in the paper and the challenge
   run_inference.py           load_model() / predict() and a command-line entry point
   weights/                   PyTorch checkpoint and its training configuration
+demo/predict_demo.py       forecasts synthetic head motion and draws the animation above
+tests/                     tests of the released model (run by CI)
 data_pipeline/             builds the training corpus from BOXRR-23
 train/                     one training script per model family in the paper
   train_transformer.py       HeadPoseFormer and its variants
@@ -102,7 +142,8 @@ scripts/
   verify_architectures.py    checks every trained model's size against Table 1
   package_adaptations.py     prepares the adapted-predictor runs for compare_all.py
 results/                   the paper's result tables (comparison/) and figures (figures/)
-docs/                      data, reproduction and adapted-baseline notes
+docs/                      data, reproduction and adapted-baseline notes; images/ and the script that
+                           animates the architecture figure (make_architecture_gif.py)
 ```
 
 ## Reproducing the paper

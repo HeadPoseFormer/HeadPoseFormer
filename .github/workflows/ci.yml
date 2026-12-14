@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install (CPU only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r model/requirements.txt pandas h5py pytest pyflakes
+
+      - name: Lint
+        run: pyflakes .
+
+      - name: Check every architecture against Table 1
+        run: python scripts/verify_architectures.py
+
+      - name: Test the released model
+        run: pytest -v tests
+
+      - name: Command-line inference
+        working-directory: model
+        run: python run_inference.py --model_dir . --input sample_input.npy --output /tmp/prediction.npy
+
+      - name: Demo on synthetic head motion
+        run: python demo/predict_demo.py --seconds 20 --no-gif

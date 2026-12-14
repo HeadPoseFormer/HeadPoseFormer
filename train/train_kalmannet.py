@@ -615,7 +615,7 @@ def main():
                         "hparam/parameters": eff["parameters"]}, run_name="hparams")
     tb.close()
 
-    lines = [f"# KalmanNet benchmark — HeadPoseFormer", "",
+    lines = ["# KalmanNet benchmark", "",
              f"Train {data_info['train_users']:,} users ({data_info['train_hours']:.0f} h) · validation "
              f"{data_info['val_users']:,} users ({data_info['val_windows']:,} windows, model selection) · test "
              f"{data_info['test_users']:,} users ({data_info['test_windows']:,} windows, reported once). "
