@@ -1,0 +1,20 @@
+# Training, evaluation and figures. The paper's runs used Python 3.11, PyTorch 2.11.0 (CUDA 12.8) and
+# ONNX Runtime 1.23. Inference alone needs only model/requirements.txt.
+torch>=2.4
+numpy>=1.26
+pandas>=2.0
+h5py>=3.10
+onnx>=1.16
+onnxscript>=0.1
+onnxruntime>=1.18
+tensorboard>=2.15
+matplotlib>=3.7
+
+# Corpus building (data_pipeline/)
+scipy>=1.11
+tqdm>=4.66
+huggingface_hub>=0.23
+xror
+
+# Optional: only used if --data is not given (downloads the team's private Kaggle copy)
+# kagglehub

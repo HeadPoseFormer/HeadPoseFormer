@@ -1,0 +1,39 @@
+comparison,ci95_low,ci95_high,verdict
+damped velocity − last orientation,-1.0785669820805373,-0.9904874152119023,worse than damped velocity
+last orientation − PoseGRT (best),2.13700809817502,2.276446061370406,PoseGRT clearly better
+damped velocity − constant velocity,-1.9681465074455147,-1.8144156549657646,worse than damped velocity
+constant velocity − PoseGRT (best),2.9657648257752354,3.1592943591728755,PoseGRT clearly better
+damped velocity − PoseGRT (best),1.1286434468575113,1.2169274200453266,PoseGRT clearly better
+damped velocity − GRU,0.9080720021280496,0.9827076854190413,better than damped velocity
+GRU − PoseGRT (best),0.2105861873670332,0.24159539650408726,PoseGRT clearly better
+damped velocity − TCN,0.8470678365572637,0.9172947044741365,better than damped velocity
+TCN − PoseGRT (best),0.27348093872053797,0.3071664968836324,PoseGRT clearly better
+damped velocity − LSTM,0.8738382372657407,0.9441088100804528,better than damped velocity
+LSTM − PoseGRT (best),0.24624906492871554,0.28106164277719664,PoseGRT clearly better
+damped velocity − SSM,0.8616435237269754,0.9318876034385741,better than damped velocity
+SSM − PoseGRT (best),0.2593765485680326,0.29232189264206315,PoseGRT clearly better
+damped velocity − Transformer,0.9905013767091086,1.0703873742254437,better than damped velocity
+Transformer − PoseGRT (best),0.1296924959372554,0.15299242297742208,PoseGRT clearly better
+damped velocity − PoseGRT,1.1286434468575113,1.2169274200453266,better than damped velocity
+damped velocity − KalmanNet,0.4333076222233765,0.47179184442885175,better than damped velocity
+KalmanNet − PoseGRT (best),0.6868871987048702,0.7509280200411496,PoseGRT clearly better
+damped velocity − ControlledResidual [controlled_residual],0.7612796469676136,0.8323745371713266,better than damped velocity
+ControlledResidual [controlled_residual] − PoseGRT (best),0.35502814237210434,0.3957641487095571,PoseGRT clearly better
+damped velocity − GRU [gru128_aux],0.9727819760461024,1.0495498383614386,better than damped velocity
+GRU [gru128_aux] − PoseGRT (best),0.14588804507531555,0.1738145859331456,PoseGRT clearly better
+damped velocity − GRU [gru128_aux_context_200],1.0383836203484904,1.1162858894752594,better than damped velocity
+GRU [gru128_aux_context_200] − PoseGRT (best),0.08234150349030402,0.10528896630439638,PoseGRT clearly better
+damped velocity − GRU [gru_aux],0.912378896730627,0.9858718405964081,better than damped velocity
+GRU [gru_aux] − PoseGRT (best),0.2067426095921169,0.23729135862593978,PoseGRT clearly better
+damped velocity − GRU [gru_raw],0.9164988232115876,0.9927788947381481,better than damped velocity
+GRU [gru_raw] − PoseGRT (best),0.19997911681844452,0.23453004331824176,PoseGRT clearly better
+damped velocity − MOUNT,0.9473143801756291,1.025001705536855,better than damped velocity
+MOUNT − PoseGRT (best),0.17144613358163086,0.19887276111760674,PoseGRT clearly better
+damped velocity − QuaterNet,0.6514797300041237,0.7129362800783539,better than damped velocity
+QuaterNet − PoseGRT (best),0.46829835224756994,0.5128192569585872,PoseGRT clearly better
+damped velocity − Transformer [transformer_40k],1.0262800714112326,1.1076253835124357,better than damped velocity
+Transformer [transformer_40k] − PoseGRT (best),0.09350689787511525,0.1152827030567193,PoseGRT clearly better
+damped velocity − Transformer [transformer_best],1.068637095118122,1.1517847759991895,better than damped velocity
+Transformer [transformer_best] − PoseGRT (best),0.05337019517120974,0.069748598386673,PoseGRT clearly better
+damped velocity − Transformer [transformer_raw],0.5240998144260848,0.5837687338205851,better than damped velocity
+Transformer [transformer_raw] − PoseGRT (best),0.592215139909208,0.6437714352204356,PoseGRT clearly better

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Data, caches and training outputs (large; rebuilt by the scripts)
+data/
+work/
+abc_cache/
+runs/
+reports/
+submission/
+results/comparison_rerun/
+results/figures_rerun/
+*.h5
+*.hdf5
+*.bin
+*.tar

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or model, please cite the paper below."
+title: "HeadPoseFormer"
+type: software
+license: MIT
+authors:
+  - family-names: Peshin
+    given-names: Chaitanya
+    affiliation: Carnegie Mellon University
+  - family-names: Yanamandra Seetharaman
+    given-names: Upendra
+    affiliation: Carnegie Mellon University
+  - family-names: Namboodiri
+    given-names: Aakash
+    affiliation: Carnegie Mellon University
+  - family-names: Jain
+    given-names: Devansh
+    affiliation: Carnegie Mellon University
+preferred-citation:
+  type: article
+  title: "HeadPoseFormer: A Compact Motion-Token Transformer for Low-Latency Head-Pose Prediction on XR Edge Devices"
+  authors:
+    - family-names: Peshin
+      given-names: Chaitanya
+    - family-names: Yanamandra Seetharaman
+      given-names: Upendra
+    - family-names: Namboodiri
+      given-names: Aakash
+    - family-names: Jain
+      given-names: Devansh
+  journal: "International Journal of Activity and Behavior Computing"
+  year: 2026
+  notes: "9th ABC Challenge"
