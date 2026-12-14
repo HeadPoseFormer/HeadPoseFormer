@@ -1,6 +1,6 @@
 # HeadPoseFormer
 
-[![CI](https://github.com/chaitanyapeshin/HeadPoseFormer/actions/workflows/ci.yml/badge.svg)](https://github.com/chaitanyapeshin/HeadPoseFormer/actions/workflows/ci.yml)
+[![CI](https://github.com/HeadPoseFormer/HeadPoseFormer/actions/workflows/ci.yml/badge.svg)](https://github.com/HeadPoseFormer/HeadPoseFormer/actions/workflows/ci.yml)
 [![9th ABC Challenge](https://img.shields.io/badge/9th_ABC_Challenge-2nd_overall_%C2%B7_joint_1st_for_innovation-d64541)](#results)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![ONNX](https://img.shields.io/badge/ONNX-opset_17-005CED?logo=onnx&logoColor=white)](model/model_fp32.onnx)

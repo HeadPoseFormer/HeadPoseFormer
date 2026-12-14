@@ -3,6 +3,8 @@ message: "If you use this code or model, please cite the paper below."
 title: "HeadPoseFormer"
 type: software
 license: MIT
+repository-code: "https://github.com/HeadPoseFormer/HeadPoseFormer"
+url: "https://headposeformer.github.io"
 authors:
   - family-names: Peshin
     given-names: Chaitanya
