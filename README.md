@@ -9,7 +9,7 @@
 
 **A Compact Motion-Token Transformer for Low-Latency Head-Pose Prediction on XR Edge Devices**
 
-Chaitanya Peshin\*, Upendra Yanamandra Seetharaman\*, Aakash Namboodiri, Devansh Jain
+Chaitanya Peshin\*, Upendra Yanamandra\*, Aakash Namboodiri, Devansh Jain
 Carnegie Mellon University · \*equal contribution · Team HeadVane
 
 *International Journal of Activity and Behavior Computing (IJABC), 9th ABC Challenge.*
