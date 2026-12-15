@@ -1,5 +1,9 @@
 # HeadPoseFormer
 
+<p align="center">
+  <a href="https://headposeformer.github.io"><img src="https://img.shields.io/badge/%E2%96%B6%20Interactive%20project%20page-headposeformer.github.io-d64541?style=for-the-badge" alt="Interactive project page: headposeformer.github.io"></a>
+</p>
+
 [![CI](https://github.com/HeadPoseFormer/HeadPoseFormer/actions/workflows/ci.yml/badge.svg)](https://github.com/HeadPoseFormer/HeadPoseFormer/actions/workflows/ci.yml)
 [![9th ABC Challenge](https://img.shields.io/badge/9th_ABC_Challenge-2nd_overall_%C2%B7_joint_1st_for_innovation-d64541)](#results)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](requirements.txt)
@@ -9,11 +13,19 @@
 
 **A Compact Motion-Token Transformer for Low-Latency Head-Pose Prediction on XR Edge Devices**
 
-Chaitanya Peshin\*, Upendra Yanamandra\*, Aakash Namboodiri, Devansh Jain
+Chaitanya Peshin\*, Upendra Yanamandra Seetharaman\*, Aakash Namboodiri, Devansh Jain
 Carnegie Mellon University · \*equal contribution · Team HeadVane
 
 *International Journal of Activity and Behavior Computing (IJABC), 9th ABC Challenge.*
-Paper, arXiv and project-page links will be added here on publication.
+**[Project page](https://headposeformer.github.io)** · Paper and arXiv links will be added on publication.
+
+<p align="center">
+  <a href="https://headposeformer.github.io">
+    <img src="docs/images/website.png" width="900" alt="The HeadPoseFormer project page: a 3D head wearing a headset, with the model's 200 ms forecast running live in the browser. Click to open.">
+  </a>
+  <br>
+  <sub><b><a href="https://headposeformer.github.io">headposeformer.github.io</a></b>: the released model runs live in your browser. Watch it forecast, steer the head yourself, and step through every stage of the architecture.</sub>
+</p>
 
 ---
 
@@ -90,6 +102,9 @@ The model is stateless (nothing is carried between calls) and runs offline. See 
 [model card](model/MODEL_CARD.md) for details and limitations.
 
 ### See it forecast (no dataset needed)
+
+The quickest way needs no install at all: **[open the project page](https://headposeformer.github.io)**, where
+the same model runs in your browser. To run the demo locally instead:
 
 ```bash
 pip install -r model/requirements.txt matplotlib
@@ -202,6 +217,8 @@ The paper and the code were written at different times, so a few names differ:
   note    = {9th ABC Challenge}
 }
 ```
+
+Project page: <https://headposeformer.github.io>
 
 ## Acknowledgments
 

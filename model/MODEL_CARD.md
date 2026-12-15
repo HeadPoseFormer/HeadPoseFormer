@@ -3,6 +3,8 @@
 Predicts the next 20 head orientations (200 ms at 100 Hz) from the last 400 (4 s), for users not seen in
 training, without fine-tuning. Submitted to the 9th ABC Challenge as *HeadFormer* by team *HeadVane*.
 
+Try it without installing anything: the [project page](https://headposeformer.github.io) runs this model in the browser.
+
 ## Interface
 
 | item | value |
